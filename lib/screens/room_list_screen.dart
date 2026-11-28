@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/room.dart';
 import '../theme.dart';
+import '../widgets/gradient_header.dart';
 import '../widgets/room_card.dart';
 import '../widgets/staggered_entry.dart';
 
@@ -71,7 +72,22 @@ class _RoomListScreenState extends State<RoomListScreen>
             ),
             child: Row(
               children: [
-                const Icon(Icons.waving_hand_rounded, color: AppColors.coral),
+                Hero(
+                  tag: hotelLogoHeroTag,
+                  child: Container(
+                    key: const Key('roomListLogo'),
+                    padding: const EdgeInsets.all(8),
+                    decoration: const BoxDecoration(
+                      gradient: AppColors.headerGradient,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.apartment_rounded,
+                      color: AppColors.gold,
+                      size: 22,
+                    ),
+                  ),
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(

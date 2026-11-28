@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../theme.dart';
 
+/// Shared Hero tag for the hotel logo (form header -> room list banner).
+const String hotelLogoHeroTag = 'hotel-logo';
+
 /// Curved gradient banner shown at the top of the booking form.
 class GradientHeader extends StatelessWidget {
   final String title;
@@ -29,16 +32,19 @@ class GradientHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.18),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.apartment_rounded,
-              color: AppColors.gold,
-              size: 36,
+          Hero(
+            tag: hotelLogoHeroTag,
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.18),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.apartment_rounded,
+                color: AppColors.gold,
+                size: 36,
+              ),
             ),
           ),
           const SizedBox(height: 16),
