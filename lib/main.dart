@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'screens/booking_form_screen.dart';
+import 'theme.dart';
 
 void main() {
   runApp(const HotelReservationApp());
@@ -14,9 +15,7 @@ class HotelReservationApp extends StatelessWidget {
     return MaterialApp(
       title: 'Hotel Reservation App',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-      ),
+      theme: buildAppTheme(),
       home: const BookingFormScreen(),
     );
   }
