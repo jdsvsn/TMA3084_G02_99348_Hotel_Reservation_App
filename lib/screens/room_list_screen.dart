@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../models/room.dart';
+import '../theme.dart';
+import '../widgets/room_card.dart';
 
 class RoomListScreen extends StatelessWidget {
   final String guestName;
@@ -37,39 +39,42 @@ class RoomListScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Available Rooms')),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              'Hi $guestName - $guests guest(s), $nights night(s)',
-              style: Theme.of(context).textTheme.titleMedium,
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: AppColors.gold.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.waving_hand_rounded, color: AppColors.coral),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Hi $guestName - $guests guest(s), $nights night(s)',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.navy,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           Expanded(
             child: available.isEmpty
                 ? const Center(child: Text('No rooms available'))
                 : ListView.builder(
+                    padding: const EdgeInsets.only(bottom: 16),
                     itemCount: available.length,
                     itemBuilder: (context, index) {
                       final room = available[index];
-                      return Card(
-                        margin: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 6,
-                        ),
-                        child: ListTile(
-                          leading: const Icon(Icons.hotel),
-                          title: Text(room.name),
-                          subtitle: Text(
-                            '${room.type} - up to ${room.capacity} guest(s)\n'
-                            '${Room.formatRM(room.pricePerNight)} / night',
-                          ),
-                          isThreeLine: true,
-                          trailing: Text(
-                            Room.formatRM(room.totalFor(nights)),
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          onTap: () => _onRoomTap(context, room),
-                        ),
+                      return RoomCard(
+                        room: room,
+                        nights: nights,
+                        onTap: () => _onRoomTap(context, room),
                       );
                     },
                   ),
