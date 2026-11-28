@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/booking.dart';
 import '../models/room.dart';
 import '../theme.dart';
 
@@ -104,11 +105,19 @@ class RoomCard extends StatelessWidget {
                         ),
                         _PriceChip(
                           key: Key('totalChip-${room.name}'),
-                          label: Room.formatRM(room.totalFor(nights)),
+                          label: Room.formatRM(Booking.totalFor(room, nights)),
                           background: AppColors.coral,
                           foreground: Colors.white,
                           icon: Icons.payments_outlined,
                         ),
+                        if (Booking.qualifiesForDiscount(nights))
+                          _PriceChip(
+                            key: Key('discountChip-${room.name}'),
+                            label: '${Booking.discountPercent}% off',
+                            background: AppColors.navy,
+                            foreground: AppColors.gold,
+                            icon: Icons.local_offer_outlined,
+                          ),
                       ],
                     ),
                   ],

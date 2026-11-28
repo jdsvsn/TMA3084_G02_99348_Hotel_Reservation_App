@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../models/booking.dart';
 import '../models/room.dart';
 import '../theme.dart';
 import '../widgets/gradient_header.dart';
 import '../widgets/room_card.dart';
 import '../widgets/staggered_entry.dart';
+import 'booking_summary_screen.dart';
 
 class RoomListScreen extends StatefulWidget {
   final String guestName;
@@ -48,10 +50,22 @@ class _RoomListScreenState extends State<RoomListScreen>
         SnackBar(
           content: Text(
             'Selected ${room.name} - total '
-            '${Room.formatRM(room.totalFor(nights))}',
+            '${Room.formatRM(Booking.totalFor(room, nights))}',
           ),
         ),
       );
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => BookingSummaryScreen(
+          booking: Booking(
+            guestName: guestName,
+            room: room,
+            guests: guests,
+            nights: nights,
+          ),
+        ),
+      ),
+    );
   }
 
   @override
