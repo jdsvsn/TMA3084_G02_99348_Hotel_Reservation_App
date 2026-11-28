@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../validators.dart';
+import '../widgets/gradient_header.dart';
 import 'room_list_screen.dart';
 
 class BookingFormScreen extends StatefulWidget {
@@ -39,83 +40,108 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
     );
   }
 
+  Widget _field({
+    required Key key,
+    required TextEditingController controller,
+    required String label,
+    required IconData icon,
+    required FormFieldValidator<String> validator,
+    TextInputType keyboardType = TextInputType.text,
+    TextInputAction action = TextInputAction.next,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: TextFormField(
+        key: key,
+        controller: controller,
+        decoration: InputDecoration(labelText: label, prefixIcon: Icon(icon)),
+        keyboardType: keyboardType,
+        textInputAction: action,
+        validator: validator,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Hotel Reservation')),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'Book your stay',
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  key: const Key('nameField'),
-                  controller: _nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Full Name',
-                    prefixIcon: Icon(Icons.person),
-                    border: OutlineInputBorder(),
-                  ),
-                  textInputAction: TextInputAction.next,
-                  validator: Validators.fullName,
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  key: const Key('emailField'),
-                  controller: _emailController,
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                    prefixIcon: Icon(Icons.email),
-                    border: OutlineInputBorder(),
-                  ),
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                  validator: Validators.email,
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  key: const Key('guestsField'),
-                  controller: _guestsController,
-                  decoration: const InputDecoration(
-                    labelText: 'Number of Guests (1-6)',
-                    prefixIcon: Icon(Icons.group),
-                    border: OutlineInputBorder(),
-                  ),
-                  keyboardType: TextInputType.number,
-                  textInputAction: TextInputAction.next,
-                  validator: Validators.guests,
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  key: const Key('nightsField'),
-                  controller: _nightsController,
-                  decoration: const InputDecoration(
-                    labelText: 'Number of Nights (1-30)',
-                    prefixIcon: Icon(Icons.nights_stay),
-                    border: OutlineInputBorder(),
-                  ),
-                  keyboardType: TextInputType.number,
-                  textInputAction: TextInputAction.done,
-                  validator: Validators.nights,
-                ),
-                const SizedBox(height: 20),
-                FilledButton.icon(
-                  key: const Key('searchButton'),
-                  onPressed: _submit,
-                  icon: const Icon(Icons.search),
-                  label: const Text('Search Rooms'),
-                ),
-              ],
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const GradientHeader(
+              title: 'Borneo Stays',
+              subtitle: 'Find the perfect room for your trip',
             ),
-          ),
+            Transform.translate(
+              offset: const Offset(0, -32),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Card(
+                  elevation: 6,
+                  shadowColor: Colors.black26,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            'Book your stay',
+                            style: Theme.of(context).textTheme.titleLarge
+                                ?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                          const SizedBox(height: 16),
+                          _field(
+                            key: const Key('nameField'),
+                            controller: _nameController,
+                            label: 'Full Name',
+                            icon: Icons.person_outline,
+                            validator: Validators.fullName,
+                          ),
+                          _field(
+                            key: const Key('emailField'),
+                            controller: _emailController,
+                            label: 'Email',
+                            icon: Icons.alternate_email,
+                            validator: Validators.email,
+                            keyboardType: TextInputType.emailAddress,
+                          ),
+                          _field(
+                            key: const Key('guestsField'),
+                            controller: _guestsController,
+                            label: 'Number of Guests (1-6)',
+                            icon: Icons.groups_outlined,
+                            validator: Validators.guests,
+                            keyboardType: TextInputType.number,
+                          ),
+                          _field(
+                            key: const Key('nightsField'),
+                            controller: _nightsController,
+                            label: 'Number of Nights (1-30)',
+                            icon: Icons.bedtime_outlined,
+                            validator: Validators.nights,
+                            keyboardType: TextInputType.number,
+                            action: TextInputAction.done,
+                          ),
+                          const SizedBox(height: 6),
+                          FilledButton.icon(
+                            key: const Key('searchButton'),
+                            onPressed: _submit,
+                            icon: const Icon(Icons.search),
+                            label: const Text('Search Rooms'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
