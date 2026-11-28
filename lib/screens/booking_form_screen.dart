@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../validators.dart';
+import '../widgets/animated_search_button.dart';
 import '../widgets/gradient_header.dart';
 import 'room_list_screen.dart';
 
@@ -128,12 +129,7 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
                             action: TextInputAction.done,
                           ),
                           const SizedBox(height: 6),
-                          FilledButton.icon(
-                            key: const Key('searchButton'),
-                            onPressed: _submit,
-                            icon: const Icon(Icons.search),
-                            label: const Text('Search Rooms'),
-                          ),
+                          AnimatedSearchButton(onPressed: _submit),
                         ],
                       ),
                     ),
