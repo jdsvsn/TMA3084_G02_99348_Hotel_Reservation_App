@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import '../models/room.dart';
 import '../theme.dart';
 import '../widgets/room_card.dart';
+import '../widgets/staggered_entry.dart';
 
-class RoomListScreen extends StatelessWidget {
+class RoomListScreen extends StatefulWidget {
   final String guestName;
   final int guests;
   final int nights;
@@ -17,6 +18,27 @@ class RoomListScreen extends StatelessWidget {
     required this.nights,
     this.rooms = sampleRooms,
   });
+
+  @override
+  State<RoomListScreen> createState() => _RoomListScreenState();
+}
+
+class _RoomListScreenState extends State<RoomListScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _listController = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..forward();
+
+  String get guestName => widget.guestName;
+  int get guests => widget.guests;
+  int get nights => widget.nights;
+
+  @override
+  void dispose() {
+    _listController.dispose();
+    super.dispose();
+  }
 
   void _onRoomTap(BuildContext context, Room room) {
     ScaffoldMessenger.of(context)
@@ -33,7 +55,7 @@ class RoomListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final available = Room.filterByGuests(rooms, guests);
+    final available = Room.filterByGuests(widget.rooms, guests);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Available Rooms')),
@@ -71,10 +93,15 @@ class RoomListScreen extends StatelessWidget {
                     itemCount: available.length,
                     itemBuilder: (context, index) {
                       final room = available[index];
-                      return RoomCard(
-                        room: room,
-                        nights: nights,
-                        onTap: () => _onRoomTap(context, room),
+                      return StaggeredEntry(
+                        parent: _listController,
+                        index: index,
+                        count: available.length,
+                        child: RoomCard(
+                          room: room,
+                          nights: nights,
+                          onTap: () => _onRoomTap(context, room),
+                        ),
                       );
                     },
                   ),
