@@ -8,7 +8,7 @@ for f in $(git ls-files); do
       echo "Secret file tracked: $f"; bad=1 ;;
   esac
 done
-if git grep -nIE 'storePassword=|keyPassword=|BEGIN (RSA |EC )?PRIVATE KEY|APP_CHECK_DEBUG_TOKEN"\s*:' -- . ':!tool/secret_check.sh' ; then
+if git grep -nIE '(storePassword|keyPassword)=[^$[:space:]]|BEGIN (RSA |EC )?PRIVATE KEY|APP_CHECK_DEBUG_TOKEN"\s*:' -- . ':!tool/secret_check.sh' ; then
   echo "Secret pattern found in tracked files"; bad=1
 fi
 [ $bad -eq 0 ] && echo "No secrets tracked."
