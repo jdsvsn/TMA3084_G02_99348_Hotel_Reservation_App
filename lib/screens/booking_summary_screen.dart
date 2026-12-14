@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/booking.dart';
 import '../models/room.dart';
+import '../services/app_scope.dart';
 import '../theme.dart';
 
 class BookingSummaryScreen extends StatelessWidget {
@@ -9,16 +10,32 @@ class BookingSummaryScreen extends StatelessWidget {
 
   const BookingSummaryScreen({super.key, required this.booking});
 
-  void _confirm(BuildContext context) {
+  Future<void> _confirm(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
-    Navigator.of(context).popUntil((route) => route.isFirst);
+    final navigator = Navigator.of(context);
+    final scope = AppScope.maybeOf(context);
+    final user = scope?.auth.currentUser;
+    var saved = '';
+    if (scope != null && user != null) {
+      try {
+        await scope.hotels.addReservation(
+          userId: user.uid,
+          userEmail: user.email ?? '',
+          booking: booking,
+        );
+        saved = ' (saved)';
+      } catch (e) {
+        saved = ' (could not save: check your connection)';
+      }
+    }
+    navigator.popUntil((route) => route.isFirst);
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
           content: Text(
             'Booking confirmed for ${booking.guestName} - total '
-            '${Room.formatRM(booking.total)}',
+            '${Room.formatRM(booking.total)}$saved',
           ),
         ),
       );
