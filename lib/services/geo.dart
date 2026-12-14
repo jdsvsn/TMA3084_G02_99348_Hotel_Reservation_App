@@ -13,6 +13,13 @@ class HotelDistance {
   const HotelDistance(this.hotel, this.metres);
 
   String get kmText => '${(metres / 1000).toStringAsFixed(2)} km';
+
+  String get priceText =>
+      'RM ${hotel.pricePerNight.toStringAsFixed(0)} / night';
+
+  /// Text shown after the guest taps Nearest hotel (issue #1).
+  String get message =>
+      'Nearest hotel: ${hotel.name}, $kmText away, $priceText';
 }
 
 /// Returns the hotel closest to [from], or null when [hotels] is empty.

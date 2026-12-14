@@ -61,6 +61,15 @@ void main() {
     expect(find.textContaining('Nearest hotel: GoodStay'), findsOneWidget);
   });
 
+  testWidgets('Nearest hotel message shows the price per night (#1)', (
+    tester,
+  ) async {
+    await pumpMap(tester);
+    await tester.tap(find.byKey(const Key('nearestButton')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('RM 85 / night'), findsOneWidget);
+  });
+
   testWidgets('Nearest hotel locates first if needed', (tester) async {
     await pumpMap(tester);
     await tester.tap(find.byKey(const Key('nearestButton')));
