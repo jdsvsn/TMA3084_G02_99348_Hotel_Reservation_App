@@ -61,6 +61,14 @@ void main() {
       expect(best.hotel.id, 'residence-100');
     });
 
+    test('message has name, distance and price per night (#1)', () {
+      final goodStay = seedHotels.firstWhere((h) => h.id == 'goodstay');
+      expect(
+        HotelDistance(goodStay, 740).message,
+        'Nearest hotel: GoodStay, 0.74 km away, RM 85 / night',
+      );
+    });
+
     test('kmText shows two decimals', () {
       expect(HotelDistance(seedHotels.first, 1234).kmText, '1.23 km');
     });

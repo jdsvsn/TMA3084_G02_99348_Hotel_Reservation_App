@@ -61,7 +61,7 @@ class _HotelMapScreenState extends State<HotelMapScreen> {
         padding: const EdgeInsets.all(80),
       ),
     );
-    _show('Nearest hotel: ${best.hotel.name}, ${best.kmText} away');
+    _show(best.message);
   }
 
   void _zoom(double by) => _map.move(_map.camera.center, _map.camera.zoom + by);
