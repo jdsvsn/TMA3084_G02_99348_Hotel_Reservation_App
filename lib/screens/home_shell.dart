@@ -3,10 +3,13 @@ import 'package:flutter/material.dart';
 import 'account_screen.dart';
 import 'ask_gemini_screen.dart';
 import 'booking_form_screen.dart';
+import 'hotel_map_screen.dart';
 
 /// Bottom navigation for a signed-in guest.
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key});
+  final bool showMapTiles;
+
+  const HomeShell({super.key, this.showMapTiles = true});
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -17,7 +20,12 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
-    const pages = [BookingFormScreen(), AskGeminiScreen(), AccountScreen()];
+    final pages = [
+      const BookingFormScreen(),
+      HotelMapScreen(showTiles: widget.showMapTiles),
+      const AskGeminiScreen(),
+      const AccountScreen(),
+    ];
     return Scaffold(
       body: IndexedStack(index: _index, children: pages),
       bottomNavigationBar: NavigationBar(
@@ -25,6 +33,7 @@ class _HomeShellState extends State<HomeShell> {
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.hotel), label: 'Book'),
+          NavigationDestination(icon: Icon(Icons.map_outlined), label: 'Map'),
           NavigationDestination(
             icon: Icon(Icons.auto_awesome),
             label: 'Ask Gemini',

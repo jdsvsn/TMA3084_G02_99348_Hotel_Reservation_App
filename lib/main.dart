@@ -12,6 +12,7 @@ import 'screens/home_shell.dart';
 import 'services/ai_service.dart';
 import 'services/app_scope.dart';
 import 'services/hotel_repository.dart';
+import 'services/location_service.dart';
 import 'theme.dart';
 
 /// Optional App Check debug token, passed with --dart-define (never in git).
@@ -34,6 +35,7 @@ Future<void> main() async {
       auth: FirebaseAuth.instance,
       hotels: HotelRepository(FirebaseFirestore.instance),
       ai: GeminiAiService(),
+      location: GeolocatorLocationService(),
       child: const HotelReservationApp(home: AuthGate()),
     ),
   );
@@ -57,7 +59,9 @@ class HotelReservationApp extends StatelessWidget {
 
 /// Shows the sign-in screen until Firebase Auth has a user.
 class AuthGate extends StatelessWidget {
-  const AuthGate({super.key});
+  final bool showMapTiles;
+
+  const AuthGate({super.key, this.showMapTiles = true});
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +73,9 @@ class AuthGate extends StatelessWidget {
             body: Center(child: CircularProgressIndicator()),
           );
         }
-        return snap.data == null ? const AuthScreen() : const HomeShell();
+        return snap.data == null
+            ? const AuthScreen()
+            : HomeShell(showMapTiles: showMapTiles);
       },
     );
   }
