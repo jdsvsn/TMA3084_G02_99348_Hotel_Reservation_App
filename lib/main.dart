@@ -1,14 +1,20 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
+import 'firebase_options.dart';
 import 'screens/booking_form_screen.dart';
 import 'theme.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const HotelReservationApp());
 }
 
 class HotelReservationApp extends StatelessWidget {
-  const HotelReservationApp({super.key});
+  final Widget home;
+
+  const HotelReservationApp({super.key, this.home = const BookingFormScreen()});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +22,7 @@ class HotelReservationApp extends StatelessWidget {
       title: 'Hotel Reservation App',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      home: const BookingFormScreen(),
+      home: home,
     );
   }
 }

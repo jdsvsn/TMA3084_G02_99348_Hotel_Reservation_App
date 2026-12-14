@@ -1,0 +1,24 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "hotel-reservation-99348",
+          "appId": "1:1026405250952:android:d4de43d08ba24ea749ec3d",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "hotel-reservation-99348",
+          "configurations": {
+            "android": "1:1026405250952:android:d4de43d08ba24ea749ec3d"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}
